@@ -6,10 +6,8 @@ import {
   tryParseVersion,
 } from "./versionLookup";
 
-/**
- * NeoForged version strings look like "20.4.237" (aligned with MC 1.20.4).
- * When loaderVersion is omitted, fetch the latest matching release from Maven.
- */
+
+
 async function resolveNeoForgeVersion(
   mcVersion: string,
   loaderVersion?: string
@@ -35,7 +33,7 @@ async function resolveNeoForgeVersion(
     );
   }
 
-  // MC 1.20.4 → prefix "20.4."; MC 1.21 → "21.0." / "21."
+  
   const parts = mcVersion.split(".");
   const major = parts[1];
   const minor = parts[2] ?? "0";

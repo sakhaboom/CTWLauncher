@@ -7,15 +7,15 @@ const SITE = "https://ctwserver.webhm.pro";
 const DISCORD = "https://discord.gg/rcjT6GZEzB";
 const TELEGRAM = "https://t.me/CTW_Create";
 
-// Файлы лежат в packages/renderer/static и раздаются рядом с index.html,
-// поэтому пути относительные — это работает и в dev, и в собранном .exe.
+
+
 const BACKGROUNDS = ["./bg1.jpg", "./bg2.jpg", "./bg3.jpg"];
 
-/** Сколько кадр держится до следующего. */
+
 const SLIDE_INTERVAL = 11000;
-/** Длительность проявления. */
+
 const FADE_MS = 1600;
-/** За сколько кадр «наезжает» камерой. */
+
 const ZOOM_MS = 14000;
 
 type NewsItem = {
@@ -33,10 +33,8 @@ type ServerStatus = {
 
 const EMPTY_STATUS: ServerStatus = { online: false, players: 0, max: 0 };
 
-/**
- * Один кадр фона. Анимация считается в JS и пишется в inline-стили:
- * так она не зависит от CSS-переходов и системных настроек анимаций.
- */
+
+
 function BackgroundSlide({ src }: { src: string }) {
   const layerRef = useRef<HTMLDivElement>(null);
 
@@ -62,7 +60,7 @@ function BackgroundSlide({ src }: { src: string }) {
 
     frame = requestAnimationFrame(render);
 
-    // В свёрнутом окне анимация не нужна: не жжём CPU и батарею.
+    
     const onVisibility = () => {
       if (document.hidden) {
         cancelAnimationFrame(frame);
@@ -144,7 +142,7 @@ export default function Home() {
     }
   };
 
-  // --- Фон: два кадра, новый проявляется поверх предыдущего ---------------
+  
   useEffect(() => {
     BACKGROUNDS.forEach((src) => {
       const image = new Image();
@@ -163,7 +161,7 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  // --- Данные -------------------------------------------------------------
+  
   useEffect(() => {
     const savedNick = localStorage.getItem("ctw_username");
     if (savedNick) setUsername(savedNick);
@@ -205,7 +203,7 @@ export default function Home() {
             console.error("Не удалось загрузить новости:", error);
             return;
           }
-          // Короткая пауза и один повтор: первый запрос иногда рвётся на старте.
+          
           await new Promise((resolve) => setTimeout(resolve, 600));
           if (controller.signal.aborted) return;
         }

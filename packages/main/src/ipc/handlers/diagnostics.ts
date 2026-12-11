@@ -10,7 +10,6 @@ export function registerDiagnosticsHandlers(): void {
     try {
       shell.showItemInFolder(launchLogPath());
     } catch {
-      // файла ещё нет — показывать нечего
     }
   });
 }

@@ -20,11 +20,6 @@ function formatElapsed(seconds: number): string {
   return minutes > 0 ? `${minutes}:${String(rest).padStart(2, "0")}` : `${rest} с`;
 }
 
-/**
- * Полноэкранная накладка на время установки/скачивания сборки.
- * Нижняя тонкая полоса остаётся для мелких фаз, а долгую установку
- * видно крупно: что качается, сколько уже, сколько прошло времени.
- */
 export default function InstallOverlay() {
   const [status, setStatus] = useState<DownloadStatus | null>(null);
   const [startedAt, setStartedAt] = useState<number | null>(null);

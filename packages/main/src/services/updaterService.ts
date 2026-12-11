@@ -18,7 +18,7 @@ function push(info: UpdateInfo): void {
   }
 }
 
-/** Обновления показывает баннер в интерфейсе, без нативных диалогов. */
+
 export function setupAutoUpdater(): void {
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = true;
@@ -69,7 +69,7 @@ export function setupAutoUpdater(): void {
     console.warn("[CTW] не удалось задать адрес обновлений:", error);
   }
 
-  // В dev-режиме сервера обновлений нет — не шумим.
+  
   if (app.isPackaged) {
     void autoUpdater.checkForUpdates().catch(() => undefined);
   }

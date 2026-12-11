@@ -5,11 +5,8 @@ function senderWindow(event: Electron.IpcMainInvokeEvent): BrowserWindow | null 
   return BrowserWindow.fromWebContents(event.sender);
 }
 
-/**
- * Управление окном из собственной шапки.
- * Окно создаётся без системной рамки (frame: false), поэтому кнопки
- * свернуть / развернуть / закрыть живут в renderer.
- */
+
+
 export function registerWindowHandlers(): void {
   ipcMain.handle(CHANNELS.windowMinimize, (event) => {
     senderWindow(event)?.minimize();

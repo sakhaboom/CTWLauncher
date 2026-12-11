@@ -1,15 +1,12 @@
-// Validation utilities for the renderer process
+
 
 export interface ValidationResult {
   isValid: boolean;
   errors: string[];
 }
 
-/**
- * Validates a Minecraft nickname
- * @param nickname The nickname to validate
- * @returns ValidationResult indicating if the nickname is valid
- */
+
+
 export function validateNickname(nickname: string): ValidationResult {
   const errors: string[] = [];
   
@@ -26,7 +23,7 @@ export function validateNickname(nickname: string): ValidationResult {
       errors.push('Nickname must be no more than 16 characters long');
     }
     
-    // Check for invalid characters (alphanumeric and underscore/hyphen only)
+    
     if (!/^[a-zA-Z0-9_\-]+$/.test(trimmedNick)) {
       errors.push('Nickname can only contain letters, numbers, underscores, and hyphens');
     }
@@ -38,12 +35,8 @@ export function validateNickname(nickname: string): ValidationResult {
   };
 }
 
-/**
- * Validates RAM allocation
- * @param ram The RAM amount in MB
- * @param maxRam The maximum available RAM in MB
- * @returns ValidationResult indicating if the RAM allocation is valid
- */
+
+
 export function validateRamAllocation(ram: number, maxRam: number): ValidationResult {
   const errors: string[] = [];
   
@@ -55,12 +48,12 @@ export function validateRamAllocation(ram: number, maxRam: number): ValidationRe
     errors.push(`RAM allocation (${ram} MB) exceeds available system memory (${maxRam} MB)`);
   }
   
-  // Recommend leaving at least 1GB for the OS
+  
   if (maxRam - ram < 1024 && ram < maxRam) {
     errors.push('Please leave at least 1GB of RAM for the operating system');
   }
   
-  // Minimum recommended RAM for Minecraft
+  
   if (ram < 1024) {
     errors.push('Minecraft requires at least 1024MB of RAM for optimal performance');
   }

@@ -64,7 +64,6 @@ export function summarizeInstallError(error: unknown): string {
   return `Не удалось скачать файлы игры${where}. Проверьте интернет и нажмите «Восстановить игровые файлы».`;
 }
 
-/** Retries a step up to 4 times. Pauses 2s, 4s, then 8s between attempts. */
 export async function withRetry<T>(
   step: () => Promise<T>,
   attempts = 4

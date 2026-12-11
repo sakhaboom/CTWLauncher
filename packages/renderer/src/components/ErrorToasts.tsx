@@ -16,7 +16,7 @@ export default function ErrorToasts() {
 
     const unsubscribe = window.launcherAPI.onError((message, type) => {
       const newErrorId = Math.random();
-      // Держим не больше трёх тостов: иначе они закрывают пол-экрана.
+      
       setErrors((prevErrors) =>
         [{ id: newErrorId, message, type, isFade: false }, ...prevErrors].slice(0, 3)
       );

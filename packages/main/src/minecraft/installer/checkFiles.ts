@@ -13,9 +13,8 @@ export interface CheckFilesResult {
   resolvedVersion?: ResolvedVersion;
 }
 
-/**
- * One diagnosis of the installed version: client, libraries, assets, natives.
- */
+
+
 export default async function checkFiles(
   version: MinecraftVersion["id"]
 ): Promise<CheckFilesResult> {

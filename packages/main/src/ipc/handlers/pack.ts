@@ -30,10 +30,6 @@ async function localState(filePath: string, expected: number): Promise<[number |
   }
 }
 
-/**
- * Список файлов сборки из манифеста + их состояние на диске.
- * Читаем манифест в main-процессе: так нет CORS и не нужен интернет в рендерере.
- */
 export function registerPackHandlers(): void {
   ipcMain.handle(CHANNELS.getPackInfo, async (): Promise<PackInfo> => {
     const modsDir = path.join(app.getPath("userData"), mcPath, "mods");
@@ -77,10 +73,10 @@ export function registerPackHandlers(): void {
     };
   });
 
-  // Докачивает недостающие/устаревшие моды по манифесту.
-  // Логика та же, что перед запуском игры: сверка по sha1 и размеру.
+  
+  
   ipcMain.handle(CHANNELS.syncPack, async () => {
-    // Не трогаем mods/, пока идёт установка или запущена игра.
+    
     if (Status.getStatus()) {
       throw new Error("Лаунчер занят: дождись окончания установки или закрой игру.");
     }

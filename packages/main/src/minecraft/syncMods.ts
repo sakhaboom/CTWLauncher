@@ -183,12 +183,10 @@ async function pruneEmptyDirs(dir: string, keepRoot: boolean): Promise<void> {
   }
 }
 
-/**
- * Keeps mods/ aligned with the server manifest.
- * If the manifest cannot be read, the folder is left untouched.
- */
+
+
 export async function syncModFiles(mcDir: string): Promise<void> {
-  // Манифест: сначала сайт CTW, потом локальная админка.
+  
   const manifestUrls = [apiUrl("/manifest.php"), fallbackApi("/v1/manifest")];
   let response: Awaited<ReturnType<typeof request>> | null = null;
   for (const url of manifestUrls) {
@@ -203,7 +201,6 @@ export async function syncModFiles(mcDir: string): Promise<void> {
       }
       await candidate.body.dump();
     } catch {
-      // пробуем следующий источник
     }
   }
   if (!response) return;
@@ -242,7 +239,7 @@ export async function syncModFiles(mcDir: string): Promise<void> {
     });
   }
 
-  // The hash stream resolves on "end", before Windows drops the handle.
+  
   await new Promise((resolve) => setImmediate(resolve));
 
   const toDelete = localFiles.filter((filePath) => !wanted.has(manifestKey(mcDir, filePath)));

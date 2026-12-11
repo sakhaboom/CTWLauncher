@@ -3,10 +3,8 @@ import path from "path";
 
 const WINDOW_KEYS = ["fullscreen", "overrideWidth", "overrideHeight"] as const;
 
-/**
- * Minecraft keeps the last window mode in options.txt and prefers it
- * over --width/--height/--fullscreen on the next start.
- */
+
+
 export function applyGameWindowOptions(
   mcDir: string,
   options: { width: number; height: number; fullscreen: boolean }

@@ -8,11 +8,8 @@ interface TrackedTask {
   onFinished?: (index: number) => void;
 }
 
-/**
- * Polls an xmcl task and reports bytes plus finished files.
- * File count comes from `param.count`. `onFinished` lives on the download
- * task itself, so it is attached when that task starts.
- */
+
+
 export async function trackTask<T>(task: Task<T>, title: string): Promise<T> {
   let completed = 0;
   let totalItems: number | null = null;

@@ -23,7 +23,7 @@ export function hideMainWindow(): void {
   }
 }
 
-/** Показать окно из трея или после выхода из игры. */
+
 export function restoreWindow(): void {
   hiddenForGame = false;
 
@@ -68,14 +68,14 @@ export function createWindow(): BrowserWindow {
     },
   });
 
-  // Крестик не убивает приложение: лаунчер уходит в трей,
-  // чтобы после выхода из игры вернуть окно и не терять процесс.
+  
+  
   win.on("close", (event) => {
     if (isQuitting()) return;
 
     const closeToTray = configService.getAll().closeToTray !== false;
     if (!closeToTray) {
-      // Пользователь выбрал «закрывать полностью» — выходим по-настоящему.
+      
       setQuitting(true);
       app.quit();
       return;

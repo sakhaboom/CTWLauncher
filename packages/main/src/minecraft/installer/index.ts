@@ -197,11 +197,6 @@ async function installLoader(
   }
 }
 
-/**
- * Installs Minecraft (+ loader) according to GameSpec.
- * Downloads only files that are missing or corrupted.
- * @returns Final version id to launch (e.g. 1.20.1-forge-47.4.10)
- */
 export default async function mcInstall(spec: GameSpec): Promise<string> {
   setMaxListeners(Infinity);
   const dispatcher = getDownloadDispatcher();

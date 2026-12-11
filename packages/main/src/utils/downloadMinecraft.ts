@@ -38,13 +38,13 @@ export default async function downloadMinecraft() {
       byteProgress("Downloading Minecraft", loaded, total);
     });
 
-    await pipeline(response.data, writer); // correctly write the stream to disk
+    await pipeline(response.data, writer); 
 
     sendPhase("Download complete, preparing directory...");
-    fs.rmSync(path.join(BASE_DIR, "mods"), { recursive: true, force: true }); // remove old mods folder if present
+    fs.rmSync(path.join(BASE_DIR, "mods"), { recursive: true, force: true }); 
 
     sendPhase("Download complete, extracting Minecraft...");
-    // Extract archive
+    
     await extract(zipPath, { dir: BASE_DIR });
 
     sendPhase("Minecraft extracted successfully", false);

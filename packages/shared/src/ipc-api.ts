@@ -8,12 +8,12 @@ export type ErrorToastType = "error" | "notification";
 export interface DownloadStatus {
   active: boolean;
   title: string;
-  /** null, если размер неизвестен — полоса без процентов по байтам */
+  
   loadedBytes: number | null;
   totalBytes: number | null;
-  /** Сколько файлов уже готово. null, если шаг не считается файлами. */
+  
   completedItems?: number | null;
-  /** Сколько файлов всего на этом шаге. */
+  
   totalItems?: number | null;
 }
 
@@ -33,18 +33,18 @@ export interface LauncherInfo {
 export type PackFileState = "ok" | "missing" | "stale";
 
 export interface PackFile {
-  /** Путь внутри сборки, например mods/create.jar */
+  
   path: string;
-  /** Имя файла без папки */
+  
   name: string;
   size: number;
-  /** Размер локальной копии, null если файла нет */
+  
   localSize: number | null;
   state: PackFileState;
 }
 
 export interface PackInfo {
-  /** Удалось ли прочитать манифест с сервера сборки */
+  
   online: boolean;
   files: PackFile[];
   totalBytes: number;

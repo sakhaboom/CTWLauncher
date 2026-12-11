@@ -2,7 +2,7 @@ import { protocol } from "electron";
 import fs from "fs/promises";
 import path from "path";
 
-/** app:// — свой протокол вместо file://, чтобы включить нормальную web-безопасность. */
+
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -30,7 +30,7 @@ const CSP = [
   "base-uri 'self'",
 ].join("; ");
 
-/** Вызывается ДО app.whenReady(). */
+
 export function registerAppScheme(): void {
   protocol.registerSchemesAsPrivileged([
     {
@@ -46,7 +46,7 @@ export function registerAppScheme(): void {
   ]);
 }
 
-/** Вызывается после app.whenReady(): раздаёт собранный renderer из dist/renderer. */
+
 export function serveAppProtocol(): void {
   const root = path.normalize(path.join(__dirname, "../../renderer"));
 

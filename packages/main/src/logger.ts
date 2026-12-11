@@ -17,14 +17,14 @@ class Logger {
     const timestamp = new Date().toISOString();
     const logEntry = `[${timestamp}] [${level}] ${message} ${args.length > 0 ? JSON.stringify(args) : ''}\n`;
     
-    // Write to file
+    
     try {
       fs.appendFileSync(this.logFilePath, logEntry);
     } catch (error) {
       console.error('Failed to write to log file:', error);
     }
     
-    // Also output to console
+    
     switch (level) {
       case 'ERROR':
         console.error(logEntry);

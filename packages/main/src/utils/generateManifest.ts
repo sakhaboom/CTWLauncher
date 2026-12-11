@@ -32,12 +32,12 @@ export default async function generateManifest(file: string) {
       const filestat = await fs.stat(filepath);
       const shortpath = filepath.slice(baseDir.length);
 
-      // skip paths that match exclusions
+      
       if (skip.some((exclusion) => shortpath.includes(exclusion))) {
         continue;
       }
 
-      // skip paths that are not in the update list
+      
       if (!updates.some((include) => shortpath.includes(include))) {
         continue;
       }
@@ -69,7 +69,7 @@ export default async function generateManifest(file: string) {
 
     await fs.writeFile(
       path.join(baseDir, "manifest.json"),
-      JSON.stringify(manifest, null, 2) // pretty-print for readability
+      JSON.stringify(manifest, null, 2) 
     );
 
     return manifest;

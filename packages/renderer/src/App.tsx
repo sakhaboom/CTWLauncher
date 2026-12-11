@@ -15,7 +15,7 @@ function AppContent() {
   const [configs, setConfigs] = useState<Record<string, unknown> | null>(null);
   const { usingMem, setUsingMem } = useRam(configs, totalmem);
 
-  // Состояние авторизации
+  
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [isCheckingAuth, setIsCheckingAuth] = useState<boolean>(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -34,7 +34,7 @@ function AppContent() {
       setIsAuthenticated(true);
       void window.launcherAPI?.setAuthStatus?.(true, token, username);
     } else if (token || username) {
-      // Старая, битая или истёкшая сессия: чистим, чтобы не пускать в лаунчер.
+      
       localStorage.removeItem("ctw_auth_token");
       localStorage.removeItem("ctw_username");
       localStorage.removeItem("ctw_session_exp");
@@ -82,7 +82,7 @@ function AppContent() {
       </div>
     );
   } else if (!isAuthenticated) {
-    // Без входа в аккаунт сайта доступен только экран авторизации.
+    
     content = <Login onLoginSuccess={() => setIsAuthenticated(true)} />;
   } else if (!onboardingDone) {
     content = <Onboarding onDone={() => setOnboardingDone(true)} />;

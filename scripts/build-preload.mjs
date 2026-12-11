@@ -1,10 +1,10 @@
-/**
- * Preload собирается esbuild'ом в один файл: sandbox-преload не умеет
- * require'ить пакеты из node_modules, поэтому @jenison/shared инлайнится.
- *
- *   node scripts/build-preload.mjs           # разовая сборка
- *   node scripts/build-preload.mjs --watch   # вотч для npm run dev
- */
+
+
+
+
+
+
+
 import esbuild from "esbuild";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

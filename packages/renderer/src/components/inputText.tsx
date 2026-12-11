@@ -6,10 +6,8 @@ interface InputTextProps {
   inputRef?: Ref<HTMLInputElement>;
 }
 
-/**
- * Ник игрока. Редактировать нельзя: он берётся из аккаунта CTW при входе,
- * а main-процесс всё равно подставит ник из сессии сайта.
- */
+
+
 export default function InputText({ value, inputRef }: InputTextProps) {
   const [nickname, setNickname] = useState(value);
 

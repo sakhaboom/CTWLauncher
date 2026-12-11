@@ -1,4 +1,4 @@
-// Common types used throughout the launcher
+
 
 export interface Config {
   name: string;

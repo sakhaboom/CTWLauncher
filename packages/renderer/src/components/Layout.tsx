@@ -24,7 +24,7 @@ export default function Layout({
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Esc с любого экрана возвращает на главную.
+  
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;

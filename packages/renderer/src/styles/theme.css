@@ -1,14 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
-/* =========================================================
-   ТОКЕНЫ
-   Строгая сетка, без размытия и скруглений: панели держатся
-   на линиях 1px и сплошных заливках, а не «висят» на тенях.
-   ========================================================= */
+
+
+
+
+
 :root {
   color-scheme: dark;
 
-  /* база */
+  
   --bg: #08090c;
   --surface: #0c0e12;
   --surface-2: #11141a;
@@ -28,14 +28,14 @@
   --line: rgba(255, 255, 255, 0.09);
   --line-strong: rgba(255, 255, 255, 0.18);
 
-  /* шрифты */
+  
   --font-display: 'Oswald', 'Bahnschrift SemiCondensed', 'Segoe UI Semibold',
     system-ui, sans-serif;
   --font-ui: 'Inter', 'Segoe UI', system-ui, sans-serif;
   --font-body: var(--font-ui);
   --font-size: 14px;
 
-  /* каркас */
+  
   --titlebar-height: 36px;
   --controls-height: 78px;
   --controls-padding: 0 48px;
@@ -56,7 +56,7 @@
 
   --scrollbar-size: 10px;
 
-  /* алиасы для base.css */
+  
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-text: var(--text);
@@ -98,8 +98,8 @@
   color: #0a0c10;
 }
 
-/* Клавиатурный фокус: base.css глушит outline у всех, возвращаем его
-   только для навигации с клавиатуры, мышью ничего не подсвечивается. */
+
+
 :where(button, a, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -121,9 +121,9 @@ body {
   font-family: var(--font-body);
 }
 
-/* =========================================================
-   КАРКАС ОКНА
-   ========================================================= */
+
+
+
 .app-shell {
   height: 100vh;
   display: flex;
@@ -220,11 +220,11 @@ body {
   color: #fff;
 }
 
-/* =========================================================
-   ФОН: перекрёстное затухание + медленный зум
-   Значения opacity/transform пишет JS (см. BackgroundSlide),
-   поэтому переходы и keyframes здесь не нужны и не мешают.
-   ========================================================= */
+
+
+
+
+
 .stage {
   position: absolute;
   inset: 0;
@@ -269,9 +269,9 @@ body {
     );
 }
 
-/* =========================================================
-   ГЛАВНЫЙ ЭКРАН
-   ========================================================= */
+
+
+
 .hero {
   position: relative;
   height: 100%;
@@ -412,7 +412,7 @@ body {
   color: #c3c9d3;
 }
 
-/* --- статус сервера --- */
+
 .status {
   display: flex;
   margin-top: 26px;
@@ -507,7 +507,7 @@ body {
   box-shadow: 0 0 0 3px rgba(255, 90, 78, 0.14);
 }
 
-/* --- новости --- */
+
 .status-note {
   display: flex;
   align-items: center;
@@ -665,7 +665,7 @@ body {
   color: var(--muted);
 }
 
-/* --- аккаунт --- */
+
 .account {
   align-self: start;
   display: flex;
@@ -815,9 +815,9 @@ body {
   color: var(--accent);
 }
 
-/* =========================================================
-   НИЖНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ (Layout.tsx)
-   ========================================================= */
+
+
+
 .launcher-controls {
   display: flex;
   align-items: center;
@@ -959,7 +959,7 @@ body {
   box-shadow: inset 0 0 0 1px rgba(255, 90, 78, 0.55);
 }
 
-/* полоса загрузки — над панелью управления, не под ней */
+
 .launcher-download {
   left: 0;
   right: 0;
@@ -973,12 +973,12 @@ body {
   transform: translateY(0);
 }
 
-/* Пока открыт большой экран установки, нижняя полоса не нужна. */
+
 .app-shell__content:has(.install-overlay) .launcher-download {
   display: none;
 }
 
-/* тосты — под шапкой окна */
+
 .launcher-toasts {
   top: calc(var(--titlebar-height) + 12px);
   right: 0;
@@ -989,9 +989,9 @@ body {
   border-radius: 0;
 }
 
-/* =========================================================
-   НАСТРОЙКИ
-   ========================================================= */
+
+
+
 .launcher-page {
   padding: var(--page-padding);
   padding-bottom: calc(var(--controls-height) + 28px);
@@ -1098,9 +1098,9 @@ body {
   font-size: 13px;
 }
 
-/* =========================================================
-   ЭКРАН ВХОДА
-   ========================================================= */
+
+
+
 .auth {
   height: 100%;
   display: grid;
@@ -1426,9 +1426,9 @@ body {
   color: #fff;
 }
 
-/* =========================================================
-   ЗАГРУЗКА
-   ========================================================= */
+
+
+
 .launcher-loading {
   display: flex;
   align-items: center;
@@ -1466,9 +1466,9 @@ body {
   }
 }
 
-/* =========================================================
-   ЭКРАН ПЕРВОГО ЗАПУСКА
-   ========================================================= */
+
+
+
 .onboarding {
   position: relative;
   height: 100%;
@@ -1648,9 +1648,9 @@ body {
   background: var(--accent-hover);
 }
 
-/* =========================================================
-   СТАТУС СОЕДИНЕНИЯ (Настройки)
-   ========================================================= */
+
+
+
 .conn__head {
   display: flex;
   align-items: center;
@@ -1754,9 +1754,9 @@ body {
   }
 }
 
-/* =========================================================
-   ЭКРАН «МОДЫ СБОРКИ»
-   ========================================================= */
+
+
+
 .launcher-page--mods {
   display: flex;
   flex-direction: column;
@@ -2070,9 +2070,9 @@ body {
   color: var(--muted);
 }
 
-/* =========================================================
-   БАННЕР ОБНОВЛЕНИЯ
-   ========================================================= */
+
+
+
 .update-bar {
   position: absolute;
   left: 0;
@@ -2089,7 +2089,7 @@ body {
   animation: rise 240ms ease-out both;
 }
 
-/* Когда баннер виден, контент не уезжает под него. */
+
 .app-shell__content:has(.update-bar) .hero__grid {
   padding-top: 86px;
 }
@@ -2187,9 +2187,9 @@ body {
   animation: spin 1.4s linear infinite;
 }
 
-/* =========================================================
-   ЭКРАН УСТАНОВКИ СБОРКИ
-   ========================================================= */
+
+
+
 .install-overlay {
   position: absolute;
   inset: 0;
@@ -2322,9 +2322,9 @@ body {
   color: #6c7480;
 }
 
-/* =========================================================
-   АДАПТИВ
-   ========================================================= */
+
+
+
 @media (max-width: 980px) {
   .hero__grid {
     grid-template-columns: minmax(0, 1fr) 260px;
@@ -2343,8 +2343,8 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Узкое окно: карточка аккаунта сжимается в чип в правом верхнем углу,
-     чтобы кнопка выхода оставалась доступной. */
+  
+
   .account {
     position: absolute;
     top: 26px;

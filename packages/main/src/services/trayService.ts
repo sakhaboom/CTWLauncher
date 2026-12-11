@@ -15,10 +15,8 @@ export function hasTray(): boolean {
   return tray !== null;
 }
 
-/**
- * Иконка в трее: лаунчер можно свернуть и вернуть, игра при этом не страдает.
- * Закрытие окна сворачивает приложение сюда, полный выход — через меню.
- */
+
+
 export function createTray(): void {
   if (tray) return;
 
@@ -69,7 +67,7 @@ export function updateTrayGameStatus(running: boolean): void {
 
 let hintShown = false;
 
-/** Короткое уведомление в трее (Windows balloon / toast). */
+
 export function notifyTray(title: string, content: string): void {
   if (!tray) return;
   try {
@@ -79,7 +77,7 @@ export function notifyTray(title: string, content: string): void {
   }
 }
 
-/** Один раз подсказываем, что лаунчер свёрнут в трей. */
+
 export function showTrayHint(): void {
   if (!tray || hintShown) return;
   hintShown = true;

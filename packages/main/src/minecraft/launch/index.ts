@@ -65,7 +65,7 @@ const DEFAULT_JAVA: JavaVersion = {
   component: "jre-legacy",
 };
 
-/** Same algorithm as Java `UUID.nameUUIDFromBytes("OfflinePlayer:" + name)`. */
+
 function offlinePlayerId(name: string): string {
   const hash = createHash("md5").update(`OfflinePlayer:${name}`, "utf8").digest();
   hash[6] = (hash[6] & 0x0f) | 0x30;
@@ -197,11 +197,11 @@ export default async function mcLaunch(spec?: GameSpec) {
       versionId = existing;
     }
 
-    // Клиентская часть мода проверки сессии должна лежать в mods/.
+    
     await ensureSessionMod(BASE_DIR);
-    // Отдельный мод огня: едет внутри лаунчера, ставится рядом с CTW.
-    // По умолчанию ВЫКЛЮЧЕН: Veil, на котором он держится, вешает загрузку
-    // клиента на заставке Mojang (см. README, раздел про зависание).
+    
+    
+    
     const userConfig = configService.getAll();
     const fireModEnabled = userConfig.fireMod === true;
     await ensureFireMod(BASE_DIR, fireModEnabled);
@@ -222,11 +222,11 @@ export default async function mcLaunch(spec?: GameSpec) {
       fullscreen: prefs.fullscreen,
     });
 
-    // -Xmx/-Xms из шаблона не должны перебивать ползунок памяти.
+    
     const jvmArgs = stripMemoryArgs([...DEFAULT_EXTRA_JVM_ARGS, ...prefs.jvmArgs]);
     const sessionToken = getSession()?.token;
     if (sessionToken) {
-      // Подписанный сайтом токен: мод на сервере проверит подпись и ник.
+      
       jvmArgs.push(`-Dctw.session=${sessionToken}`);
     }
 
@@ -266,7 +266,7 @@ export default async function mcLaunch(spec?: GameSpec) {
       ...(jvmArgs.length > 0 ? { extraJVMArgs: jvmArgs } : {}),
     });
 
-    // Видно в консоли лаунчера: какой объём реально ушёл в JVM.
+    
     console.log(
       `[CTW] память: -Xms${Math.min(512, gameSpec.ram)}M -Xmx${gameSpec.ram}M` +
         (jvmArgs.length > 0 ? `, своих аргументов: ${jvmArgs.length}` : "")
@@ -274,8 +274,8 @@ export default async function mcLaunch(spec?: GameSpec) {
 
     gameProcess = proc;
     setupProcessHandlers(proc);
-    // Процесс уже запущен: убираем полосу установки, иначе кнопка «Запустить»
-    // остаётся заблокированной навсегда, хотя игра давно в главном меню.
+    
+    
     sendPhase("Игра запущена", false);
     sendLaunchStatus(true, true);
 

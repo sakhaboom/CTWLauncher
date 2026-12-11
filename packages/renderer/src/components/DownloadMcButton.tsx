@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 export default function DownloadMcButton() {
   const [loadingText, setLoadingText] = useState("Загрузка");
-  const [isLaunch, setIsLaunch] = useState(false); // initial value
+  const [isLaunch, setIsLaunch] = useState(false); 
 
-  // Fetch status asynchronously on mount
+  
   useEffect(() => {
     if (!window.launcherAPI) return;
     (async () => {
@@ -35,7 +35,7 @@ export default function DownloadMcButton() {
     });
 
     return () => {
-      unsubscribe(); // remove only this listener
+      unsubscribe(); 
     };
   }, []);
 

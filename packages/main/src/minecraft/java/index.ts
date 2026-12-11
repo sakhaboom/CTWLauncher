@@ -19,12 +19,12 @@ export async function ensureJava(javaVersion: JavaVersion): Promise<string> {
       `java${javaVersion.majorVersion}`
     );
 
-    // Create directory if it does not exist
+    
     if (!fs.existsSync(basePath)) {
       fs.mkdirSync(basePath, { recursive: true });
     }
 
-    // Only look for Java inside the launcher folder
+    
     const javaBinPath = path.join(
       basePath,
       "bin",
@@ -39,7 +39,7 @@ export async function ensureJava(javaVersion: JavaVersion): Promise<string> {
       }
     }
 
-    // Download and install Java
+    
     const title = `Загрузка Java ${javaVersion.majorVersion}`;
     console.log(title);
     const dispatcher = getDownloadDispatcher();
@@ -56,7 +56,7 @@ export async function ensureJava(javaVersion: JavaVersion): Promise<string> {
       title
     );
 
-    // Verify path after installation
+    
     const installedJavaInfo = await resolveJava(javaBinPath);
     if (
       installedJavaInfo &&
@@ -73,10 +73,6 @@ export async function ensureJava(javaVersion: JavaVersion): Promise<string> {
   }
 }
 
-/**
- * Uses a user-selected Java binary when config.javaPath is set and the
- * major version matches. Otherwise downloads the runtime the game asks for.
- */
 export async function resolveLaunchJava(
   required: JavaVersion
 ): Promise<string> {

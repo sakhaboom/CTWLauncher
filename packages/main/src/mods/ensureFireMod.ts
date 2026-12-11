@@ -21,10 +21,8 @@ async function exists(target: string): Promise<boolean> {
   }
 }
 
-/**
- * Включает/выключает jar переименованием в *.jar.disabled.
- * Forge игнорирует такие файлы, а обратное включение ничего не скачивает.
- */
+
+
 async function setJarEnabled(modsDir: string, jar: string, enabled: boolean): Promise<void> {
   const active = path.join(modsDir, jar);
   const disabled = `${active}.disabled`;
@@ -43,17 +41,14 @@ async function setJarEnabled(modsDir: string, jar: string, enabled: boolean): Pr
   }
 }
 
-/**
- * Отдельный мод огня (CTW Fire) и его библиотека Veil.
- * Едут внутри лаунчера и копируются в mods/, чтобы игрок не ставил их руками.
- * Отключаются одним переключателем в настройках лаунчера.
- */
+
+
 export async function ensureFireMod(mcDir: string, enabled: boolean): Promise<void> {
   const modsDir = path.join(mcDir, "mods");
   await fs.mkdir(modsDir, { recursive: true });
 
   if (!enabled) {
-    // Аварийный выключатель: переименовываем оба jar, чтобы Forge их не видел.
+    
     for (const jar of JARS) {
       await setJarEnabled(modsDir, jar, false);
     }
@@ -70,7 +65,7 @@ export async function ensureFireMod(mcDir: string, enabled: boolean): Promise<vo
     try {
       sourceStat = await fs.stat(source);
     } catch {
-      // В dev-режиме jar может отсутствовать: значит мод уже лежит в mods/.
+      
       continue;
     }
 
@@ -78,7 +73,6 @@ export async function ensureFireMod(mcDir: string, enabled: boolean): Promise<vo
       const targetStat = await fs.stat(target);
       if (targetStat.size === sourceStat.size) continue;
     } catch {
-      // файла ещё нет — скопируем
     }
 
     await fs.copyFile(source, target);
@@ -88,10 +82,8 @@ export async function ensureFireMod(mcDir: string, enabled: boolean): Promise<vo
   await ensureVeilPack(mcDir);
 }
 
-/**
- * Veil рисует свет только когда включён его ресурспак veil:deferred.
- * Добавляем его в options.txt, не трогая остальные настройки.
- */
+
+
 async function ensureVeilPack(mcDir: string): Promise<void> {
   const optionsPath = path.join(mcDir, "options.txt");
   let text: string;
@@ -106,7 +98,7 @@ async function ensureVeilPack(mcDir: string): Promise<void> {
   let changed = false;
 
   if (index === -1) {
-    // Строки нет — создаём с ванильным паком и Veil.
+    
     lines.push('resourcePacks:["vanilla","veil:deferred"]');
     changed = true;
   } else {
@@ -119,7 +111,6 @@ async function ensureVeilPack(mcDir: string): Promise<void> {
         changed = true;
       }
     } catch {
-      // некорректный JSON — оставляем строку как есть
     }
   }
 

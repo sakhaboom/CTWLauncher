@@ -20,7 +20,7 @@ type ArchiverFactory = (
   options?: { zlib?: { level?: number } }
 ) => ArchiveLike;
 
-// Типы @types/archiver не дают call signature, поэтому берём фабрику напрямую.
+
 const createArchive = require("archiver") as unknown as ArchiverFactory;
 
 async function exists(target: string): Promise<boolean> {
@@ -70,10 +70,8 @@ function systemInfo(): string {
   ].join("\n");
 }
 
-/**
- * Собирает zip с логами игры, конфигами и системной информацией.
- * Токен сессии и ключи сюда НЕ попадают.
- */
+
+
 export async function collectLogs(): Promise<LogBundle> {
   const userData = app.getPath("userData");
   const gameDir = path.join(userData, mcPath);
@@ -123,7 +121,6 @@ export async function collectLogs(): Promise<LogBundle> {
     archive.append(mods.join("\n"), { name: "mods.txt" });
     files += 1;
   } catch {
-    // папки модов может не быть — не критично
   }
 
   archive.append(systemInfo(), { name: "system.txt" });

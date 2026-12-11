@@ -40,18 +40,18 @@ function createDispatcher(): Dispatcher {
   );
 }
 
-/** Shared undici dispatcher for xmcl downloads and manifest requests. */
+
 export function getDownloadDispatcher(): Dispatcher {
   if (!dispatcher) dispatcher = createDispatcher();
   return dispatcher;
 }
 
-/** @deprecated Use getDownloadDispatcher. Kept so existing call sites keep compiling. */
+
 export function getUndiciAgent(): Dispatcher {
   return getDownloadDispatcher();
 }
 
-/** @deprecated Use getDownloadDispatcher. Does not replace Node's global fetch. */
+
 export function setupUndiciAgent(): Dispatcher {
   return getDownloadDispatcher();
 }
@@ -64,10 +64,8 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/**
- * fetch-compatible request with a timeout and a few retries.
- * Used for version manifests, where xmcl calls `response.json()`.
- */
+
+
 export const fetchWithRetry: typeof fetch = async (input, init) => {
   const url =
     typeof input === "string"

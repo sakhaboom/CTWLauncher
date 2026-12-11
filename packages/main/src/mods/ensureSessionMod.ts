@@ -12,10 +12,8 @@ function bundledJarPath(): string {
   return path.join(app.getAppPath(), "resources", JAR_NAME);
 }
 
-/**
- * Кладёт клиентскую часть мода проверки сессии в mods/.
- * Игрок ничего не скачивает руками: jar едет внутри лаунчера.
- */
+
+
 export async function ensureSessionMod(mcDir: string): Promise<void> {
   const source = bundledJarPath();
   const modsDir = path.join(mcDir, "mods");
@@ -33,7 +31,6 @@ export async function ensureSessionMod(mcDir: string): Promise<void> {
     const targetStat = await fs.stat(target);
     if (targetStat.size === sourceStat.size) return;
   } catch {
-    // файла ещё нет — скопируем ниже
   }
 
   await fs.mkdir(modsDir, { recursive: true });

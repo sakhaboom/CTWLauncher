@@ -1,4 +1,4 @@
-/** Копирует дефолтный config.json в dist/main — лаунчер берёт его как шаблон. */
+
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

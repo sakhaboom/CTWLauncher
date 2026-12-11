@@ -7,7 +7,7 @@ import mcLaunch, {
 import { setSession, hasSession } from "../../services/sessionService";
 
 export function registerLaunchHandlers(): void {
-  // Renderer сообщает о входе. Ник берётся только отсюда — main его не меняет.
+  
   ipcMain.handle(
     CHANNELS.setAuthStatus,
     (_event, isAuth: boolean, token: string, username: string) => {

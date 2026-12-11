@@ -84,7 +84,7 @@ function fallbackUrl(suffix: string): string {
 }
 
 export async function fetchProfile(): Promise<GameProfile> {
-  // Сначала сайт CTW, затем локальная админка — чтобы лаунчер жил при любом раскладе.
+  
   const candidates = [apiUrl("/profile.php"), fallbackUrl("/v1/profile")];
   let lastError: unknown = null;
   let notFound = 0;

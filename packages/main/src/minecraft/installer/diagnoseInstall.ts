@@ -51,11 +51,8 @@ export async function missingLibraries(
   return issues.map((issue) => issue.library);
 }
 
-/**
- * One pass over the installed version: asset index, missing assets, missing libraries.
- * Version json/jar are checked separately via isVanillaReady so a missing install
- * does not hash thousands of files that are not there yet.
- */
+
+
 export async function diagnoseInstall(
   mcDir: MinecraftLocation,
   versionId: string

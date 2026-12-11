@@ -3,11 +3,8 @@ import { requirePlayerName } from "../services/sessionService";
 import type { GameProfile } from "./profileClient";
 import type { GameSpec } from "../types/LauncherConfig";
 
-/**
- * Builds install/launch spec from the server profile and local player prefs.
- * The server profile is the only source for the game version and loader.
- * Nickname is never taken from local settings — only from the CTW site account.
- */
+
+
 export default function resolveGameSpec(profile: GameProfile): GameSpec {
   const user = configService.getAll();
 

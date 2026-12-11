@@ -17,10 +17,8 @@ function statePath(): string {
   return path.join(app.getPath("userData"), "window-state.json");
 }
 
-/**
- * Размер и позиция окна запоминаются между запусками.
- * Если сохранённые координаты ушли за пределы экрана — окно центрируется.
- */
+
+
 export function loadWindowState(): WindowState {
   try {
     const raw = JSON.parse(fs.readFileSync(statePath(), "utf-8")) as Partial<WindowState>;
@@ -56,7 +54,7 @@ function sendMaximized(window: BrowserWindow, maximized: boolean): void {
   window.webContents.send(CHANNELS.windowMaximized, maximized);
 }
 
-/** Пишет состояние на resize/move/maximize и перед закрытием. */
+
 export function trackWindowState(window: BrowserWindow): void {
   let timer: ReturnType<typeof setTimeout> | null = null;
 

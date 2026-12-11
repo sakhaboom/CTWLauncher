@@ -43,7 +43,7 @@ function readNumber(value: unknown, fallback: number): number {
   return typeof value === "number" && value > 0 ? Math.floor(value) : fallback;
 }
 
-/** «C:\...\jdk-17\bin\java.exe» → «jdk-17»: короткая подпись для настроек. */
+
 function javaLabel(javaPath: string): string {
   const parts = javaPath.split(/[\\/]/).filter(Boolean);
   const binIndex = parts.lastIndexOf("bin");
@@ -197,8 +197,8 @@ export default function Settings({
           onChange={(value) => setLocalRam(value)}
           onCommit={(value) => {
             onChange(value);
-            // Раньше значение жило только в состоянии React и терялось при
-            // перезапуске — из-за этого игра всегда стартовала с 2 ГБ.
+            
+            
             void save([{ name: "ram", value }]);
           }}
         />

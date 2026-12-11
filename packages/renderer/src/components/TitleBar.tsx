@@ -3,10 +3,8 @@ import { Copy, Minus, Square, X } from "@phosphor-icons/react";
 
 type WindowAction = "minimize" | "maximize" | "close";
 
-/**
- * Собственная шапка окна: системная рамка отключена (frame: false),
- * поэтому перетаскивание и кнопки окна живут в renderer.
- */
+
+
 export default function TitleBar() {
   const [maximized, setMaximized] = useState(false);
 
