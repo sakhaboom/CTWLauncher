@@ -1,0 +1,38 @@
+# Зависимости
+node_modules/
+
+# Сборка и артефакты
+dist/
+dist-*/
+out/
+release/
+build/
+*.tsbuildinfo
+*.asar
+
+# Установщики и архивы (для них — GitHub Releases)
+*.exe
+*.msi
+*.zip
+*.7z
+*.blockmap
+
+# Секреты и локальные настройки
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+config.local.*
+
+# Логи и кеш
+*.log
+logs/
+.cache/
+coverage/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
