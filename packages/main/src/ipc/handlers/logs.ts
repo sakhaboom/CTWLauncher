@@ -3,8 +3,8 @@ import fs from "fs";
 import fsp from "fs/promises";
 import os from "os";
 import path from "path";
-import { CHANNELS } from "@jenison/shared";
-import type { LogBundle } from "@jenison/shared";
+import { CHANNELS } from "@ctw/shared";
+import type { LogBundle } from "@ctw/shared";
 import { mcPath } from "../../services/paths";
 
 interface ArchiveLike {

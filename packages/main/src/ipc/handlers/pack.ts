@@ -2,8 +2,8 @@ import { app, ipcMain } from "electron";
 import fs from "fs/promises";
 import path from "path";
 import { request } from "undici";
-import { CHANNELS } from "@jenison/shared";
-import type { PackFile, PackInfo, PackFileState, DiskSpace } from "@jenison/shared";
+import { CHANNELS } from "@ctw/shared";
+import type { PackFile, PackInfo, PackFileState, DiskSpace } from "@ctw/shared";
 import launcherProperties from "../../config/launcherProperties";
 import { mcPath } from "../../services/paths";
 import { syncModFiles } from "../../minecraft/syncMods";
@@ -20,6 +20,10 @@ function apiUrl(suffix: string): string {
   return `${launcherProperties.url.replace(/\/$/, "")}${suffix}`;
 }
 
+function fallbackApi(suffix: string): string {
+  return `${launcherProperties.fallbackUrl.replace(/\/$/, "")}${suffix}`;
+}
+
 async function localState(filePath: string, expected: number): Promise<[number | null, PackFileState]> {
   try {
     const stat = await fs.stat(filePath);
@@ -34,22 +38,23 @@ export function registerPackHandlers(): void {
   ipcMain.handle(CHANNELS.getPackInfo, async (): Promise<PackInfo> => {
     const modsDir = path.join(app.getPath("userData"), mcPath, "mods");
     let manifest: Record<string, ManifestEntry> = {};
-    let online = true;
+    let online = false;
 
-    try {
-      const response = await request(apiUrl("/v1/manifest"), {
-        signal: AbortSignal.timeout(12_000),
-      });
+    const manifestUrls = [apiUrl("/manifest.php"), fallbackApi("/v1/manifest")];
 
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        const body = (await response.body.json()) as { files?: Record<string, ManifestEntry> };
-        manifest = body.files ?? {};
-      } else {
-        online = false;
+    for (const url of manifestUrls) {
+      try {
+        const response = await request(url, { signal: AbortSignal.timeout(12_000) });
+        if (response.statusCode >= 200 && response.statusCode < 300) {
+          const body = (await response.body.json()) as { files?: Record<string, ManifestEntry> };
+          manifest = body.files ?? {};
+          online = true;
+          break;
+        }
         await response.body.dump();
+      } catch {
+        // пробуем следующий источник
       }
-    } catch {
-      online = false;
     }
 
     const files: PackFile[] = [];

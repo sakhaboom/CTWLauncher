@@ -1,9 +1,9 @@
 {
-  "name": "custom-minecraft-launcher",
-  "version": "1.7.2",
-  "description": "CTW Launcher",
+  "name": "ctw-launcher",
+  "version": "1.7.7",
+  "description": "CTW Launcher — Create The World",
   "main": "dist/main/index.js",
-  "author": "Evgeniy Solovev",
+  "author": "CTW",
   "license": "ISC",
   "private": true,
   "scripts": {
@@ -24,7 +24,6 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
-    "@jenison/shared": "file:packages/shared",
     "@phosphor-icons/react": "^2.1.10",
     "@xmcl/core": "^2.15.1",
     "@xmcl/installer": "^6.1.2",
@@ -36,7 +35,8 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.9.1",
-    "undici": "7.2.3"
+    "undici": "7.2.3",
+    "@ctw/shared": "file:packages/shared"
   },
   "devDependencies": {
     "@types/archiver": "^8.0.0",
@@ -55,7 +55,7 @@
     "wait-on": "^8.0.5"
   },
   "build": {
-    "appId": "ru.jenison.ctw",
+    "appId": "ru.ctw.launcher",
     "productName": "CTW Launcher",
     "directories": {
       "output": "out",
@@ -88,8 +88,19 @@
       "icon": "packages/renderer/static/icon.ico"
     },
     "nsis": {
-      "oneClick": true,
+      "oneClick": false,
       "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CTW Launcher",
+      "uninstallDisplayName": "CTW Launcher",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerIcon": "packages/renderer/static/icon.ico",
+      "uninstallerIcon": "packages/renderer/static/icon.ico",
+      "installerHeaderIcon": "packages/renderer/static/icon.ico",
       "artifactName": "CTW-Launcher-Setup-${version}.${ext}"
     },
     "publish": [
@@ -99,6 +110,8 @@
         "repo": "CTWLauncher",
         "releaseType": "release"
       }
-    ]
-  }
+    ],
+    "copyright": "Copyright © 2026 CTW"
+  },
+  "productName": "CTW Launcher"
 }

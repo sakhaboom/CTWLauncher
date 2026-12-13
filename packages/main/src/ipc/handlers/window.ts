@@ -1,5 +1,5 @@
 import { BrowserWindow, ipcMain } from "electron";
-import { CHANNELS } from "@jenison/shared";
+import { CHANNELS } from "@ctw/shared";
 
 function senderWindow(event: Electron.IpcMainInvokeEvent): BrowserWindow | null {
   return BrowserWindow.fromWebContents(event.sender);

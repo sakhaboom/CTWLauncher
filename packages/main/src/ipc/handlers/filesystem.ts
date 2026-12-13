@@ -1,5 +1,5 @@
 import { ipcMain } from "electron";
-import { CHANNELS } from "@jenison/shared";
+import { CHANNELS } from "@ctw/shared";
 import { openGameDir, openGameLogs, openLauncherDir, openModsDir } from "../../services/paths";
 
 export function registerFilesystemHandlers(): void {

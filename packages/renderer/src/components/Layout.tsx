@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Tooltip } from "@base-ui/react/tooltip";
 import { FolderOpen } from "@phosphor-icons/react";
-import type { LauncherInfo } from "@jenison/shared";
+import type { LauncherInfo } from "@ctw/shared";
 import InputText from "./inputText";
 import ErrorToasts from "./ErrorToasts";
 import DownloadBar from "./DownloadBar";

@@ -6,7 +6,7 @@ import {
   MagnifyingGlass,
   Package,
 } from "@phosphor-icons/react";
-import type { DiskSpace, PackInfo } from "@jenison/shared";
+import type { DiskSpace, PackInfo } from "@ctw/shared";
 
 function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 Б";

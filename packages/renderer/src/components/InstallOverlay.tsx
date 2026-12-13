@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { RocketLaunch } from "@phosphor-icons/react";
-import type { DownloadStatus } from "@jenison/shared";
+import type { DownloadStatus } from "@ctw/shared";
 
 function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 Б";

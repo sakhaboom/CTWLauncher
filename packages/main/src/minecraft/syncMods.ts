@@ -68,6 +68,13 @@ function manifestKey(mcDir: string, filePath: string): string {
   return path.relative(mcDir, filePath).split(path.sep).join("/");
 }
 
+function isPackKey(key: string): boolean {
+  const prefix = ["mods/", "config/"].find((part) => key.startsWith(part));
+  if (!prefix) return false;
+  const rest = key.slice(prefix.length);
+  return rest.length > 0 && !rest.split("/").some((part) => part === "" || part === "." || part === "..");
+}
+
 function isModKey(key: string): boolean {
   const rest = key.startsWith("mods/") ? key.slice("mods/".length) : "";
   return rest.length > 0 && !rest.split("/").some((part) => part === "" || part === "." || part === "..");
@@ -89,6 +96,9 @@ function encodeKey(key: string): string {
 }
 
 function fileUrl(key: string): string {
+  if (key.startsWith("config/")) {
+    return `${launcherProperties.url.replace(/\/$/, "")}/file.php?key=${encodeURIComponent(key)}`;
+  }
   return `${launcherProperties.filesBase.replace(/\/$/, "")}/${encodeKey(key)}`;
 }
 
@@ -215,7 +225,7 @@ export async function syncModFiles(mcDir: string): Promise<void> {
 
   const wanted = new Map<string, ManifestFile>();
   for (const [key, entry] of Object.entries(files)) {
-    if (!isModKey(key) || !entry || typeof entry.sha1 !== "string" || typeof entry.size !== "number") continue;
+    if (!isPackKey(key) || !entry || typeof entry.sha1 !== "string" || typeof entry.size !== "number") continue;
     wanted.set(key, entry);
   }
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowClockwise, DownloadSimple, X } from "@phosphor-icons/react";
-import type { UpdateInfo } from "@jenison/shared";
+import type { UpdateInfo } from "@ctw/shared";
 
 export default function UpdateBanner() {
   const [info, setInfo] = useState<UpdateInfo | null>(null);

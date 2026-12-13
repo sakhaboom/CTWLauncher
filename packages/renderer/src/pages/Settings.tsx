@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import type { LauncherInfo, LastLaunch, UpdateInfo } from "@jenison/shared";
+import type { LauncherInfo, LastLaunch, UpdateInfo } from "@ctw/shared";
 import { Checkbox } from "@base-ui/react/checkbox";
 import { Select } from "@base-ui/react/select";
 import { Switch } from "@base-ui/react/switch";

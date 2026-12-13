@@ -1,7 +1,7 @@
 import { app, screen, type BrowserWindow } from "electron";
 import fs from "fs";
 import path from "path";
-import { CHANNELS } from "@jenison/shared";
+import { CHANNELS } from "@ctw/shared";
 
 export interface WindowState {
   width: number;

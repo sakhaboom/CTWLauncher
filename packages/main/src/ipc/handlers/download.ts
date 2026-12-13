@@ -1,5 +1,5 @@
 import { app, ipcMain } from "electron";
-import { CHANNELS } from "@jenison/shared";
+import { CHANNELS } from "@ctw/shared";
 import Status from "../../services/statusService";
 import {
   sendLaunchStatus,

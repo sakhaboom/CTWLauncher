@@ -1,4 +1,4 @@
-import type { LauncherAPI } from "@jenison/shared";
+import type { LauncherAPI } from "@ctw/shared";
 
 declare global {
   interface Window {

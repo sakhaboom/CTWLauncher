@@ -1,5 +1,5 @@
-import { CHANNELS } from "@jenison/shared";
-import type { DownloadStatus, ErrorToastType } from "@jenison/shared";
+import { CHANNELS } from "@ctw/shared";
+import type { DownloadStatus, ErrorToastType } from "@ctw/shared";
 import { getMainWindow } from "../window/createWindow";
 import { updateTrayGameStatus } from "./trayService";
 

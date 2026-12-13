@@ -1,7 +1,7 @@
 import { app } from "electron";
 import fs from "fs";
 import path from "path";
-import type { LastLaunch } from "@jenison/shared";
+import type { LastLaunch } from "@ctw/shared";
 
 export interface LaunchLogEntry {
   at: string;

@@ -1,6 +1,6 @@
 import { ipcMain, shell } from "electron";
-import { CHANNELS } from "@jenison/shared";
-import type { LastLaunch } from "@jenison/shared";
+import { CHANNELS } from "@ctw/shared";
+import type { LastLaunch } from "@ctw/shared";
 import { launchLogPath, readLaunchLog } from "../../services/launchLog";
 
 export function registerDiagnosticsHandlers(): void {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Progress } from "@base-ui/react/progress";
-import type { DownloadStatus } from "@jenison/shared";
+import type { DownloadStatus } from "@ctw/shared";
 
 const EMPTY: DownloadStatus = {
   active: false,

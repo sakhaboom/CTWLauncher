@@ -1,7 +1,7 @@
 import { app } from "electron";
 import fs from "fs";
 import path from "path";
-import type { ConfigEntry } from "@jenison/shared";
+import type { ConfigEntry } from "@ctw/shared";
 
 function getConfigPath(): string {
   const baseDir = app.getPath("userData");

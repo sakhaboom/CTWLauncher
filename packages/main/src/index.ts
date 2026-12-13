@@ -8,8 +8,11 @@ import { sendError } from "./services/notifyService";
 import { hasTray, createTray, setTrayLaunchHandler } from "./services/trayService";
 import { setQuitting } from "./services/appState";
 import { hasSession } from "./services/sessionService";
+import { applyAppIdentity } from "./appIdentity";
 import mcLaunch from "./minecraft/launch";
 
+
+applyAppIdentity();
 
 registerAppScheme();
 

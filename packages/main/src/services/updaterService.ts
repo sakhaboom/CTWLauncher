@@ -1,8 +1,7 @@
 import { app } from "electron";
 import { autoUpdater } from "electron-updater";
-import { CHANNELS } from "@jenison/shared";
-import type { UpdateInfo } from "@jenison/shared";
-import properties from "../config/launcherProperties";
+import { CHANNELS } from "@ctw/shared";
+import type { UpdateInfo } from "@ctw/shared";
 import { getMainWindow } from "../window/createWindow";
 import { sendError } from "./notifyService";
 
@@ -59,15 +58,6 @@ export function setupAutoUpdater(): void {
       );
     }
   });
-
-  try {
-    autoUpdater.setFeedURL({
-      provider: "generic",
-      url: properties.url,
-    });
-  } catch (error) {
-    console.warn("[CTW] не удалось задать адрес обновлений:", error);
-  }
 
   
   if (app.isPackaged) {

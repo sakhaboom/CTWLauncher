@@ -1,12 +1,12 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { CHANNELS } from "@jenison/shared";
+import { CHANNELS } from "@ctw/shared";
 import type {
   ConfigEntry,
   DownloadStatus,
   ErrorToastType,
   LauncherAPI,
   UpdateInfo,
-} from "@jenison/shared";
+} from "@ctw/shared";
 
 const launcherAPI: LauncherAPI = {
   setAuthStatus: (isAuth: boolean, token: string, username: string) =>

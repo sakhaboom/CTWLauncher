@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DiscordLogo, TelegramLogo, WarningCircle } from "@phosphor-icons/react";
-import type { LauncherInfo, PackInfo } from "@jenison/shared";
+import type { LauncherInfo, PackInfo } from "@ctw/shared";
 
 const SITE = "https://ctwserver.webhm.pro";
 const DISCORD = "https://discord.gg/rcjT6GZEzB";

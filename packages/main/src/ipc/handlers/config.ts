@@ -1,6 +1,6 @@
 import { app, dialog, ipcMain } from "electron";
-import { CHANNELS } from "@jenison/shared";
-import type { ConfigEntry, LauncherInfo } from "@jenison/shared";
+import { CHANNELS } from "@ctw/shared";
+import type { ConfigEntry, LauncherInfo } from "@ctw/shared";
 import os from "os";
 import configService from "../../services/configService";
 import { loadProfile, ProfileMissingError, readCachedProfile } from "../../minecraft/profileClient";
