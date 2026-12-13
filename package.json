@@ -1,6 +1,6 @@
 {
   "name": "ctw-launcher",
-  "version": "1.7.7",
+  "version": "1.7.8",
   "description": "CTW Launcher — Create The World",
   "main": "dist/main/index.js",
   "author": "CTW",
@@ -101,7 +101,8 @@
       "installerIcon": "packages/renderer/static/icon.ico",
       "uninstallerIcon": "packages/renderer/static/icon.ico",
       "installerHeaderIcon": "packages/renderer/static/icon.ico",
-      "artifactName": "CTW-Launcher-Setup-${version}.${ext}"
+      "artifactName": "CTW-Launcher-Setup-${version}.${ext}",
+      "include": "build/installer.nsh"
     },
     "publish": [
       {
