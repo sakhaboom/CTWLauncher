@@ -1,6 +1,6 @@
 {
   "name": "custom-minecraft-launcher",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "CTW Launcher",
   "main": "dist/main/index.js",
   "author": "Evgeniy Solovev",
@@ -90,12 +90,14 @@
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "artifactName": "CTW Launcher Setup ${version}.exe"
+      "artifactName": "CTW-Launcher-Setup-${version}.${ext}"
     },
     "publish": [
       {
-        "provider": "generic",
-        "url": "https://cml.jenison.ru/"
+        "provider": "github",
+        "owner": "sakhaboom",
+        "repo": "CTWLauncher",
+        "releaseType": "release"
       }
     ]
   }
