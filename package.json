@@ -1,6 +1,6 @@
 {
   "name": "ctw-launcher",
-  "version": "1.7.8",
+  "version": "1.7.9",
   "description": "CTW Launcher — Create The World",
   "main": "dist/main/index.js",
   "author": "CTW",
@@ -18,9 +18,10 @@
     "build:main": "tsc -p packages/main && node scripts/copy-config.mjs",
     "build:preload": "node scripts/build-preload.mjs",
     "build:renderer": "vite build --config packages/renderer/vite.config.ts",
-    "build": "npm run build:shared && npm run build:main && npm run build:preload && npm run build:renderer",
+    "build": "node scripts/patch-undici.mjs && npm run build:shared && npm run build:main && npm run build:preload && npm run build:renderer",
     "pack": "npm run build && electron-builder --win",
-    "test": "vitest run"
+    "test": "vitest run",
+    "postinstall": "node scripts/patch-undici.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
