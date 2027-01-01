@@ -1,0 +1,47 @@
+name: Отчет об ошибке
+description: Создайте отчет об ошибке или неисправности
+labels: [bug]
+type: Bug
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Опишите ошибку
+      description: Четкое и краткое описание ошибки
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Чтобы воспроизвести
+      description: Действия по воспроизведению поведения
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Ожидаемое и фактическое поведение поведение
+      description: -|
+        Ожидаемое и фактическое поведение
+        Если применимо, то ожидаемое поведение можно опустить
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Вложения
+      description: Логи, скриншоты или видео, прилагаемые к отчёту для помощи решения проблемы
+    validations:
+      required: false
+  - type: textarea
+    id: build-info
+    attributes:
+      label: Информация о сборке
+      placeholder: |-
+        Коммит: 9a6d865
+        OC: Windows 10
+      value: |-
+        Коммит: 9a6d865
+        OC: Windows 10
+    validations:
+      required: true
