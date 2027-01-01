@@ -1,3 +1,4 @@
+import "./electronGuard";
 import { app, BrowserWindow } from "electron";
 import { createWindow, restoreWindow } from "./window/createWindow";
 import { registerAppScheme, serveAppProtocol } from "./window/appProtocol";
@@ -11,6 +12,10 @@ import { hasSession } from "./services/sessionService";
 import { applyAppIdentity } from "./appIdentity";
 import mcLaunch from "./minecraft/launch";
 
+// The cinematic intro plays its own short soundtrack immediately on launch.
+// Electron allows that for our local app:// media when the policy is set
+// before app.whenReady().
+app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 
 applyAppIdentity();
 

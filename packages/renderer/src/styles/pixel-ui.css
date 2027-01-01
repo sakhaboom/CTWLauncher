@@ -1,0 +1,687 @@
+/* CTW · Pixel accents + in-launcher update experience.
+   The intro has its own file and stays untouched. */
+
+@font-face {
+  font-family: "CTW Pixel";
+  src: url("../assets/FontOver.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --pixel-orange: #ff7a1a;
+  --pixel-gold: #ffc06b;
+  --pixel-ink: #090807;
+  --pixel-panel: #0d0b09;
+}
+
+/* ---------- Pixel details in the classic launcher ---------- */
+
+.titlebar {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.titlebar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 122, 26, 0.6) 0 4px,
+    transparent 4px 12px
+  );
+  opacity: 0.22;
+}
+
+.titlebar__logo {
+  image-rendering: pixelated;
+}
+
+.titlebar__name {
+  font-family: "CTW Pixel", var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.kicker__bar {
+  width: 21px;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 4px,
+    transparent 4px 7px
+  );
+  box-shadow: none;
+}
+
+.launcher-meta__value {
+  font-family: "CTW Pixel", var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+/* A stepped pixel corner shared by controls. */
+.launcher-launch {
+  --pixel-cut: 7px;
+  border: 1px solid rgba(255, 224, 180, 0.24);
+  background-image: linear-gradient(135deg, #ffb056 0%, #ff7a1a 46%, #e95a00 100%);
+  box-shadow:
+    inset 0 -3px 0 rgba(94, 30, 0, 0.42),
+    inset 0 1px 0 rgba(255, 246, 220, 0.34);
+  clip-path: polygon(
+    0 var(--pixel-cut),
+    var(--pixel-cut) var(--pixel-cut),
+    var(--pixel-cut) 0,
+    calc(100% - var(--pixel-cut)) 0,
+    calc(100% - var(--pixel-cut)) var(--pixel-cut),
+    100% var(--pixel-cut),
+    100% calc(100% - var(--pixel-cut)),
+    calc(100% - var(--pixel-cut)) calc(100% - var(--pixel-cut)),
+    calc(100% - var(--pixel-cut)) 100%,
+    var(--pixel-cut) 100%,
+    var(--pixel-cut) calc(100% - var(--pixel-cut)),
+    0 calc(100% - var(--pixel-cut))
+  );
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.5));
+  transition:
+    transform 120ms steps(2, end),
+    filter 120ms steps(2, end);
+}
+
+.launcher-launch:hover:not(:disabled) {
+  background-image: linear-gradient(135deg, #ffc275 0%, #ff8b2e 46%, #f1690a 100%);
+  background-color: transparent;
+  box-shadow:
+    inset 0 -3px 0 rgba(94, 30, 0, 0.42),
+    inset 0 1px 0 rgba(255, 246, 220, 0.4);
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.5)) drop-shadow(0 0 18px rgba(255, 122, 26, 0.25));
+  transform: translateY(-1px);
+}
+
+.launcher-launch:active:not(:disabled) {
+  transform: translateY(2px);
+  filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0.5));
+}
+
+.launcher-launch:focus-visible,
+.launcher-icon-button:focus-visible,
+.launcher-restore:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 2px #ffe0ae;
+}
+
+.launcher-icon-button {
+  --pixel-cut: 4px;
+  border-color: rgba(255, 255, 255, 0.15);
+  background-color: #101216;
+  clip-path: polygon(
+    0 var(--pixel-cut),
+    var(--pixel-cut) var(--pixel-cut),
+    var(--pixel-cut) 0,
+    calc(100% - var(--pixel-cut)) 0,
+    calc(100% - var(--pixel-cut)) var(--pixel-cut),
+    100% var(--pixel-cut),
+    100% calc(100% - var(--pixel-cut)),
+    calc(100% - var(--pixel-cut)) calc(100% - var(--pixel-cut)),
+    calc(100% - var(--pixel-cut)) 100%,
+    var(--pixel-cut) 100%,
+    var(--pixel-cut) calc(100% - var(--pixel-cut)),
+    0 calc(100% - var(--pixel-cut))
+  );
+  transition: background-color 120ms steps(2, end), color 120ms steps(2, end);
+}
+
+.launcher-icon-button:hover {
+  background-color: #18120d;
+}
+
+.launcher-nickname {
+  --pixel-cut: 4px;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: #0e1116;
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.04);
+  clip-path: polygon(
+    0 var(--pixel-cut),
+    var(--pixel-cut) var(--pixel-cut),
+    var(--pixel-cut) 0,
+    calc(100% - var(--pixel-cut)) 0,
+    calc(100% - var(--pixel-cut)) var(--pixel-cut),
+    100% var(--pixel-cut),
+    100% calc(100% - var(--pixel-cut)),
+    calc(100% - var(--pixel-cut)) calc(100% - var(--pixel-cut)),
+    calc(100% - var(--pixel-cut)) 100%,
+    var(--pixel-cut) 100%,
+    var(--pixel-cut) calc(100% - var(--pixel-cut)),
+    0 calc(100% - var(--pixel-cut))
+  );
+}
+
+.launcher-controls {
+  background-image:
+    linear-gradient(180deg, rgba(255, 122, 26, 0.045), transparent 42%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 16px);
+}
+
+.launcher-controls::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 122, 26, 0.78) 0 18px,
+    transparent 18px 26px
+  );
+  opacity: 0.46;
+}
+
+.status,
+.news,
+.launcher-settings-section {
+  position: relative;
+}
+
+.status::before,
+.news::before,
+.launcher-settings-section::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  box-shadow:
+    9px 0 0 rgba(255, 122, 26, 0.44),
+    0 9px 0 rgba(255, 122, 26, 0.44);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.news__title {
+  display: flex;
+  align-items: center;
+}
+
+.news__title::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  background: var(--accent);
+  box-shadow:
+    9px 0 0 rgba(255, 122, 26, 0.42),
+    0 9px 0 rgba(255, 122, 26, 0.42);
+}
+
+.launcher-settings-section {
+  --pixel-cut: 8px;
+  clip-path: polygon(
+    0 var(--pixel-cut),
+    var(--pixel-cut) var(--pixel-cut),
+    var(--pixel-cut) 0,
+    calc(100% - var(--pixel-cut)) 0,
+    calc(100% - var(--pixel-cut)) var(--pixel-cut),
+    100% var(--pixel-cut),
+    100% calc(100% - var(--pixel-cut)),
+    calc(100% - var(--pixel-cut)) calc(100% - var(--pixel-cut)),
+    calc(100% - var(--pixel-cut)) 100%,
+    var(--pixel-cut) 100%,
+    var(--pixel-cut) calc(100% - var(--pixel-cut)),
+    0 calc(100% - var(--pixel-cut))
+  );
+  background:
+    linear-gradient(180deg, rgba(255, 122, 26, 0.035), transparent 28%),
+    #0c0f14;
+}
+
+.launcher-restore {
+  --pixel-cut: 4px;
+  clip-path: polygon(
+    0 var(--pixel-cut),
+    var(--pixel-cut) var(--pixel-cut),
+    var(--pixel-cut) 0,
+    calc(100% - var(--pixel-cut)) 0,
+    calc(100% - var(--pixel-cut)) var(--pixel-cut),
+    100% var(--pixel-cut),
+    100% calc(100% - var(--pixel-cut)),
+    calc(100% - var(--pixel-cut)) calc(100% - var(--pixel-cut)),
+    calc(100% - var(--pixel-cut)) 100%,
+    var(--pixel-cut) 100%,
+    var(--pixel-cut) calc(100% - var(--pixel-cut)),
+    0 calc(100% - var(--pixel-cut))
+  );
+  transition: background-color 120ms steps(2, end), color 120ms steps(2, end);
+}
+
+.launcher-settings-input,
+.launcher-settings-jvm {
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.035);
+}
+
+/* ---------- Full-screen in-launcher update ---------- */
+
+.pixel-update {
+  position: fixed;
+  inset: 0;
+  z-index: 90000;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  overflow: hidden;
+  color: #f4eee6;
+  background:
+    radial-gradient(ellipse 58% 60% at 50% 46%, rgba(115, 50, 10, 0.5), transparent 72%),
+    rgba(5, 4, 4, 0.96);
+  backdrop-filter: blur(12px);
+  animation: pixel-update-in 380ms steps(5, end) both;
+}
+
+@keyframes pixel-update-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.pixel-update__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 173, 96, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 173, 96, 0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, transparent 78%);
+}
+
+.pixel-update::before,
+.pixel-update::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgba(255, 151, 68, 0.22);
+}
+
+.pixel-update::before {
+  inset: 24px 24px auto auto;
+  width: 54px;
+  height: 54px;
+  border-left: 0;
+  border-bottom: 0;
+  box-shadow: 10px 10px 0 -9px rgba(255, 151, 68, 0.4);
+}
+
+.pixel-update::after {
+  inset: auto auto 24px 24px;
+  width: 54px;
+  height: 54px;
+  border-right: 0;
+  border-top: 0;
+  box-shadow: -10px -10px 0 -9px rgba(255, 151, 68, 0.4);
+}
+
+.pixel-update__card {
+  position: relative;
+  width: min(100%, 650px);
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 122, 26, 0.07), transparent 24%),
+    var(--pixel-panel);
+  box-shadow:
+    0 0 0 1px rgba(255, 169, 89, 0.36),
+    0 26px 90px rgba(0, 0, 0, 0.8),
+    0 0 80px rgba(255, 106, 0, 0.12);
+  clip-path: polygon(
+    0 14px, 14px 14px, 14px 0,
+    calc(100% - 14px) 0, calc(100% - 14px) 14px, 100% 14px,
+    100% calc(100% - 14px), calc(100% - 14px) calc(100% - 14px), calc(100% - 14px) 100%,
+    14px 100%, 14px calc(100% - 14px), 0 calc(100% - 14px)
+  );
+}
+
+.pixel-update__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(180deg, #000, transparent 65%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 65%);
+}
+
+.pixel-update__top,
+.pixel-update__body,
+.pixel-update__meter,
+.pixel-update__foot {
+  position: relative;
+  z-index: 1;
+}
+
+.pixel-update__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 24px 14px;
+  border-bottom: 1px solid rgba(255, 176, 98, 0.16);
+  background: rgba(255, 122, 26, 0.045);
+}
+
+.pixel-update__brand {
+  font-family: "CTW Pixel", var(--font-display);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: var(--pixel-gold);
+}
+
+.pixel-update__brand i {
+  color: var(--pixel-orange);
+  font-style: normal;
+}
+
+.pixel-update__pips {
+  display: flex;
+  gap: 4px;
+}
+
+.pixel-update__pips i {
+  width: 6px;
+  height: 6px;
+  background: var(--pixel-orange);
+  box-shadow: 0 0 8px rgba(255, 122, 26, 0.65);
+  animation: pixel-pip 900ms steps(2, end) infinite;
+}
+
+.pixel-update__pips i:nth-child(2) { animation-delay: 180ms; opacity: 0.7; }
+.pixel-update__pips i:nth-child(3) { animation-delay: 360ms; opacity: 0.5; }
+.pixel-update__pips i:nth-child(4) { animation-delay: 540ms; opacity: 0.3; }
+
+@keyframes pixel-pip {
+  0%, 100% { opacity: 0.25; }
+  45% { opacity: 1; }
+}
+
+.pixel-update__body {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 27px 26px 22px;
+}
+
+.pixel-update__logo-wrap {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  overflow: hidden;
+  background: #120d09;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 174, 95, 0.35),
+    5px 5px 0 0 rgba(255, 122, 26, 0.14);
+  clip-path: polygon(
+    0 7px, 7px 7px, 7px 0,
+    calc(100% - 7px) 0, calc(100% - 7px) 7px, 100% 7px,
+    100% calc(100% - 7px), calc(100% - 7px) calc(100% - 7px), calc(100% - 7px) 100%,
+    7px 100%, 7px calc(100% - 7px), 0 calc(100% - 7px)
+  );
+}
+
+.pixel-update__logo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    rgba(0, 0, 0, 0.21) 3px 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pixel-update__logo {
+  position: relative;
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 10px rgba(255, 122, 26, 0.28));
+}
+
+.pixel-update__copy {
+  min-width: 0;
+}
+
+.pixel-update__stage {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 7px;
+  font-family: "CTW Pixel", var(--font-display);
+  font-size: 9px;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+  color: #ff9f52;
+}
+
+.pixel-update__version {
+  padding: 3px 6px 2px;
+  background: rgba(255, 122, 26, 0.15);
+  color: #ffc58d;
+  font-family: "CTW Pixel", var(--font-display);
+  font-size: 8px;
+}
+
+.pixel-update__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(25px, 3.4vh, 34px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: #fffaf4;
+}
+
+.pixel-update__note {
+  max-width: 385px;
+  margin: 8px 0 0;
+  color: #a59d94;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pixel-update__meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 0 26px 20px;
+}
+
+.pixel-update__readout {
+  display: flex;
+  align-items: baseline;
+  flex: 0 0 auto;
+  min-width: 104px;
+  line-height: 0.8;
+}
+
+.pixel-update__percent {
+  font-family: "CTW Pixel", var(--font-display);
+  font-size: 43px;
+  letter-spacing: -0.07em;
+  color: var(--pixel-gold);
+  text-shadow: 4px 4px 0 rgba(255, 106, 0, 0.18);
+}
+
+.pixel-update__unit {
+  margin-left: 5px;
+  font-family: "CTW Pixel", var(--font-display);
+  font-size: 17px;
+  color: var(--pixel-orange);
+}
+
+.pixel-update__bar {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  gap: 3px;
+  height: 30px;
+  padding: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 180, 111, 0.20);
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+}
+
+.pixel-update__bar > span:not(.pixel-update__scanner) {
+  flex: 1 1 0;
+  min-width: 2px;
+  background: rgba(255, 255, 255, 0.075);
+  transition: background-color 80ms linear, box-shadow 80ms linear;
+}
+
+.pixel-update__bar > span.is-on {
+  background: linear-gradient(180deg, #ffe0ad 0%, #ffa447 45%, #ff6a00 100%);
+  box-shadow: 0 0 7px rgba(255, 122, 26, 0.38);
+}
+
+.pixel-update--downloaded .pixel-update__bar > span.is-on,
+.pixel-update--installing .pixel-update__bar > span.is-on {
+  animation: pixel-cell-ready 1.15s steps(3, end) infinite;
+}
+
+.pixel-update--downloaded .pixel-update__bar > span.is-on:nth-child(3n),
+.pixel-update--installing .pixel-update__bar > span.is-on:nth-child(3n + 1) {
+  animation-delay: 230ms;
+}
+
+@keyframes pixel-cell-ready {
+  0%, 100% { filter: brightness(0.9); }
+  50% { filter: brightness(1.32); }
+}
+
+.pixel-update__scanner {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  width: 20%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 222, 180, 0.55), transparent);
+  animation: pixel-scan 1.25s steps(10, end) infinite;
+}
+
+@keyframes pixel-scan {
+  from { transform: translateX(-140%); }
+  to { transform: translateX(560%); }
+}
+
+.pixel-update__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding: 10px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(0, 0, 0, 0.18);
+  color: #887f76;
+  font-size: 10px;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+}
+
+.pixel-update__foot-right {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 7px;
+  font-family: "CTW Pixel", var(--font-display);
+  font-size: 8px;
+  color: #ffb376;
+}
+
+.pixel-update__blink {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--pixel-orange);
+  box-shadow: 0 0 8px rgba(255, 122, 26, 0.7);
+  animation: pixel-pip 1s steps(2, end) infinite;
+}
+
+@media (max-width: 560px) {
+  .pixel-update {
+    padding: 16px;
+  }
+
+  .pixel-update__body {
+    align-items: flex-start;
+    gap: 15px;
+    padding: 21px 18px 17px;
+  }
+
+  .pixel-update__logo-wrap {
+    width: 68px;
+    height: 68px;
+  }
+
+  .pixel-update__logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .pixel-update__meter {
+    gap: 10px;
+    padding: 0 18px 16px;
+  }
+
+  .pixel-update__readout {
+    min-width: 78px;
+  }
+
+  .pixel-update__percent {
+    font-size: 32px;
+  }
+
+  .pixel-update__top {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .pixel-update__foot {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-update,
+  .pixel-update__pips i,
+  .pixel-update__bar > span.is-on,
+  .pixel-update__scanner,
+  .pixel-update__blink {
+    animation: none;
+  }
+}

@@ -9,7 +9,6 @@ import DownloadBar from "./DownloadBar";
 import LaunchButton from "./LaunchButton";
 import SettingsToggleButton from "./SettingsToggleButton";
 import NavModsButton from "./NavModsButton";
-import UpdateBanner from "./UpdateBanner";
 import InstallOverlay from "./InstallOverlay";
 
 export default function Layout({
@@ -63,7 +62,6 @@ export default function Layout({
     <>
       <ErrorToasts />
       <DownloadBar />
-      <UpdateBanner />
       <InstallOverlay />
       <div className="launcher-controls">
         <div className="launcher-meta">

@@ -67,6 +67,7 @@ export type UpdateState =
   | "available"
   | "downloading"
   | "downloaded"
+  | "installing"
   | "none"
   | "error";
 

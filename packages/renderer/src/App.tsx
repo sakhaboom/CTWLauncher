@@ -9,11 +9,32 @@ import Login from "./pages/Login";
 import Onboarding from "./pages/Onboarding";
 import TitleBar from "./components/TitleBar";
 import { useRam } from "./hooks/useRam";
+import SnowEffect from "./components/SnowEffect";
+import CinematicIntro from "./components/CinematicIntro";
+import UpdateExperience from "./components/UpdateExperience";
+
+type IntroPhase = "playing" | "revealing" | "done";
 
 function AppContent() {
   const [totalmem, setTotalmem] = useState<number>(0);
   const [configs, setConfigs] = useState<Record<string, unknown> | null>(null);
   const { usingMem, setUsingMem } = useRam(configs, totalmem);
+  const [introPhase, setIntroPhase] = useState<IntroPhase>(() => {
+    try {
+      return sessionStorage.getItem("ctw_intro_seen") === "1" ? "done" : "playing";
+    } catch {
+      return "playing";
+    }
+  });
+
+  const revealIntro = () => {
+    try {
+      sessionStorage.setItem("ctw_intro_seen", "1");
+    } catch {
+      // sessionStorage is only an optimisation for reloads in the same window.
+    }
+    setIntroPhase("revealing");
+  };
 
   
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -111,10 +132,20 @@ function AppContent() {
   }
 
   return (
-    <div className="app-shell">
-      <TitleBar />
-      <div className="app-shell__content">{content}</div>
-    </div>
+    <>
+      {introPhase !== "done" && (
+        <CinematicIntro
+          onReveal={revealIntro}
+          onDone={() => setIntroPhase("done")}
+        />
+      )}
+      <UpdateExperience />
+      <div className={`app-shell${introPhase === "playing" ? " app-shell--intro" : ""}`}>
+        <TitleBar />
+        <SnowEffect />
+        <div className="app-shell__content">{content}</div>
+      </div>
+    </>
   );
 }
 

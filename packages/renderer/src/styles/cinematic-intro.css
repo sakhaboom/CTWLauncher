@@ -1,0 +1,242 @@
+/* CTW · Ember Gate — кинематографичная заставка перед лаунчером. */
+
+.app-shell {
+  transition:
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 950ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-shell--intro {
+  opacity: 0;
+  transform: scale(1.025);
+  filter: blur(7px);
+  pointer-events: none;
+}
+
+.cinematic-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 62% 58% at 50% 36%, #1a1008 0%, #0c0906 38%, #040404 78%);
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+  transition:
+    opacity 880ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 950ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 900ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity, transform, filter;
+  user-select: none;
+}
+
+.cinematic-intro.is-leaving {
+  opacity: 0;
+  transform: scale(1.035);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.cinematic-intro__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cinematic-intro__scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 3px,
+    rgba(0, 0, 0, 0.16) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.48;
+}
+
+.cinematic-intro__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 24%, rgba(0, 0, 0, 0.42) 63%, rgba(0, 0, 0, 0.92) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 18%, transparent 80%, rgba(0, 0, 0, 0.74));
+}
+
+.cinematic-intro__flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse 46% 42% at 50% 39%, rgba(255, 245, 224, 0.96) 0%, rgba(255, 183, 91, 0.78) 30%, rgba(255, 113, 16, 0.24) 62%, transparent 100%);
+  mix-blend-mode: screen;
+}
+
+.cinematic-intro__flash--first {
+  animation: ctw-intro-flash 850ms ease-out 270ms both;
+}
+
+.cinematic-intro__flash--second {
+  animation: ctw-intro-flash-strong 1250ms ease-out 1860ms both;
+}
+
+@keyframes ctw-intro-flash {
+  0% { opacity: 0; }
+  12% { opacity: 0.44; }
+  100% { opacity: 0; }
+}
+
+@keyframes ctw-intro-flash-strong {
+  0% { opacity: 0; }
+  9% { opacity: 0.78; }
+  27% { opacity: 0.26; }
+  100% { opacity: 0; }
+}
+
+.cinematic-intro__flare {
+  position: absolute;
+  left: 50%;
+  top: 39.5%;
+  width: min(74vw, 860px);
+  height: 2px;
+  margin-left: calc(min(74vw, 860px) / -2);
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 170, 96, 0.05) 18%, rgba(255, 218, 159, 0.9) 50%, rgba(255, 170, 96, 0.05) 82%, transparent 100%);
+  box-shadow: 0 0 24px rgba(255, 130, 30, 0.45);
+  opacity: 0;
+  transform: scaleX(0.12);
+  animation: ctw-intro-flare 1250ms cubic-bezier(0.16, 1, 0.3, 1) 1850ms both;
+}
+
+@keyframes ctw-intro-flare {
+  0% { opacity: 0; transform: scaleX(0.08); }
+  16% { opacity: 0.86; transform: scaleX(0.58); }
+  55% { opacity: 0.32; transform: scaleX(0.95); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+.cinematic-intro__text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 67%;
+  padding: 0 20px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: ctw-intro-text-in 980ms cubic-bezier(0.16, 1, 0.3, 1) 1580ms both;
+}
+
+@keyframes ctw-intro-text-in {
+  from { opacity: 0; transform: translateY(20px); letter-spacing: 0.03em; }
+  to { opacity: 1; transform: translateY(0); letter-spacing: normal; }
+}
+
+.cinematic-intro__title {
+  margin: 0;
+  font-family: var(--font-display, "Oswald", "Bahnschrift SemiCondensed", "Segoe UI", sans-serif);
+  font-size: clamp(22px, 4.2vh, 44px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  text-transform: uppercase;
+  color: #fffaf2;
+  text-shadow: 0 0 28px rgba(255, 121, 25, 0.36), 0 3px 24px rgba(0, 0, 0, 0.8);
+}
+
+.cinematic-intro__rule {
+  width: 0;
+  height: 1px;
+  margin: 13px auto 10px;
+  background: linear-gradient(90deg, transparent, rgba(255, 170, 84, 0.88), transparent);
+  box-shadow: 0 0 10px rgba(255, 122, 26, 0.5);
+  animation: ctw-intro-rule 900ms cubic-bezier(0.16, 1, 0.3, 1) 1930ms both;
+}
+
+@keyframes ctw-intro-rule {
+  from { width: 0; opacity: 0; }
+  to { width: min(340px, 55vw); opacity: 1; }
+}
+
+.cinematic-intro__sub {
+  margin: 0;
+  font-size: clamp(8px, 1.15vh, 11px);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: #b79a7c;
+  animation: ctw-intro-sub 950ms ease-out 2130ms both;
+}
+
+@keyframes ctw-intro-sub {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cinematic-intro__skip {
+  position: absolute;
+  right: 24px;
+  bottom: 19px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(235, 225, 214, 0.34);
+  font-family: var(--font-body, "Segoe UI", sans-serif);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  animation: ctw-intro-skip-in 700ms ease-out 1150ms both;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.cinematic-intro__skip:hover,
+.cinematic-intro__skip:focus-visible {
+  color: rgba(255, 238, 219, 0.9);
+  background: rgba(255, 255, 255, 0.055);
+  outline: 1px solid rgba(255, 177, 103, 0.47);
+  outline-offset: 2px;
+}
+
+@keyframes ctw-intro-skip-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-height: 520px) {
+  .cinematic-intro__text {
+    top: 63%;
+  }
+
+  .cinematic-intro__title {
+    font-size: clamp(18px, 4.6vh, 28px);
+  }
+
+  .cinematic-intro__rule {
+    margin: 7px auto 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-intro__text,
+  .cinematic-intro__rule,
+  .cinematic-intro__sub {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+}

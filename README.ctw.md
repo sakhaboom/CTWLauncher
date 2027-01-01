@@ -14,6 +14,11 @@ npm run build    # shared → main → preload → renderer → dist/
 npm run pack     # build + electron-builder → out/
 ```
 
+> **Важно:** `dist/main/index.js` — это точка входа Electron, а не Node.js-сервер.
+> Запускай лаунчер через `npm start`, `npm run dev` или `CTW Launcher.exe`.
+> Если всё же выполнить `node dist/main/index.js`, `electronGuard` сам перезапустит
+> приложение под правильным Electron вместо падения на `app.getPath`.
+
 Установщик: `out/CTW Launcher Setup <version>.exe`.
 
 Скриншоты интерфейса без ручных кликов:
@@ -100,5 +105,7 @@ cd ../adm-launcher/admin && npm run dev # панель http://127.0.0.1:5174/adm
 - Интерфейс раздаётся по своему протоколу `app://ctw` (`window/appProtocol.ts`): `webSecurity`
   включён, CSP задаётся в ответе протокола. Внешние запросы работают за счёт CORS на стороне
   сайта и mcsrvstat; при добавлении нового API не забудь вписать его в `connect-src`.
-- Автообновление настроено, но фида нет: `publish.url` указывает на чужой домен.
+- Автообновление идёт с GitHub Releases (`sakhaboom/CTWLauncher`): обновление скачивается
+  в фоне, ставится в silent-режиме и лаунчер сам перезапускается. Если запущена игра,
+  установка ждёт её закрытия. Для запуска из исходников используй `npm start`.
 - Конфиг мода `ctwsession.json` создаётся при первом запуске сервера; при отсутствии — `enforce=false`.

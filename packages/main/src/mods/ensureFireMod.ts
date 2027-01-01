@@ -99,16 +99,21 @@ async function ensureVeilPack(mcDir: string): Promise<void> {
 
   if (index === -1) {
     
-    lines.push('resourcePacks:["vanilla","veil:deferred"]');
+    lines.push('resourcePacks:["vanilla","veil:deferred","file/ctw-no-crosshair"]');
     changed = true;
   } else {
     const raw = lines[index].slice("resourcePacks:".length).trim();
     try {
       const packs = JSON.parse(raw);
-      if (Array.isArray(packs) && !packs.includes("veil:deferred")) {
-        packs.push("veil:deferred");
-        lines[index] = `resourcePacks:${JSON.stringify(packs)}`;
-        changed = true;
+      if (Array.isArray(packs)) {
+        let added = false;
+        for (const wanted of ["veil:deferred", "file/ctw-no-crosshair"]) {
+          if (!packs.includes(wanted)) { packs.push(wanted); added = true; }
+        }
+        if (added) {
+          lines[index] = `resourcePacks:${JSON.stringify(packs)}`;
+          changed = true;
+        }
       }
     } catch {
     }

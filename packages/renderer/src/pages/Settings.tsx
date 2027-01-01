@@ -526,6 +526,7 @@ export default function Settings({
           {updateInfo?.state === "downloading" &&
             ` · скачивается${updateInfo.percent != null ? ` ${updateInfo.percent}%` : ""}`}
           {updateInfo?.state === "downloaded" && " · обновление готово"}
+          {updateInfo?.state === "installing" && " · устанавливается, лаунчер перезапускается"}
           {updateInfo?.state === "error" && " · не удалось проверить"}
         </p>
         <button
