@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Eye, EyeSlash } from "@phosphor-icons/react";
 
-const SITE = "https://ctwserver.webhm.pro";
+const SITE = "https://ctwmc.shop";
 const BACKDROP = "./bg1.jpg";
 
 type LoginAnswer = {

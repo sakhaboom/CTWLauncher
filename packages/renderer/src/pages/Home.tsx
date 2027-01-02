@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { DiscordLogo, TelegramLogo, WarningCircle } from "@phosphor-icons/react";
 import type { LauncherInfo, PackInfo } from "@ctw/shared";
 
-const SITE = "https://ctwserver.webhm.pro";
+const SITE = "https://ctwmc.shop";
 const DISCORD = "https://discord.gg/rcjT6GZEzB";
 const TELEGRAM = "https://t.me/CTW_Create";
 

@@ -27,7 +27,7 @@ const CSP = [
   "font-src 'self' app: data: https://fonts.gstatic.com",
   "img-src 'self' app: data: blob: https:",
   "media-src 'self' app: data: blob:",
-  "connect-src 'self' app: https://ctwserver.webhm.pro https://api.mcsrvstat.us https://mc-heads.net http://localhost:8080",
+  "connect-src 'self' app: https://ctwmc.shop https://api.mcsrvstat.us https://mc-heads.net http://localhost:8080",
   "object-src 'none'",
   "base-uri 'self'",
 ].join("; ");

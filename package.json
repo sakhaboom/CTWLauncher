@@ -1,6 +1,6 @@
 {
   "name": "ctw-launcher",
-  "version": "1.8.1",
+  "version": "1.9.0",
   "description": "CTW Launcher — Create The World",
   "main": "dist/main/index.js",
   "author": "CTW",

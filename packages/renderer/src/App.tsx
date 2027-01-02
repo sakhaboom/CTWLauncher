@@ -4,6 +4,8 @@ import { Tooltip } from "@base-ui/react/tooltip";
 import Home from "./pages/Home";
 import Settings from "./pages/Settings";
 import Mods from "./pages/Mods";
+import Profile from "./pages/Profile";
+import Support from "./pages/Support";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Onboarding from "./pages/Onboarding";
@@ -80,6 +82,31 @@ function AppContent() {
     window.launcherAPI.getMemSize().then(setTotalmem).catch(console.error);
   }, []);
 
+  // Синхронизация времени в игре с профилем на сайте CTW.
+  useEffect(() => {
+    if (!isAuthenticated || !window.launcherAPI?.onMinecraft) return;
+    const token = localStorage.getItem("ctw_auth_token") || "";
+    if (!token) return;
+    const stop = window.launcherAPI.onMinecraft((status) => {
+      const key = "ctw_play_started_at";
+      if (status) {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, String(Date.now()));
+        return;
+      }
+      const started = Number(localStorage.getItem(key) || 0);
+      if (!started) return;
+      localStorage.removeItem(key);
+      const minutes = Math.floor((Date.now() - started) / 60000);
+      if (minutes <= 0) return;
+      void fetch("https://ctwmc.shop/api/launcher_profile.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ action: "sync", playtime_delta: Math.min(minutes, 1440), last_launch_at: new Date().toISOString() }),
+      }).catch(() => undefined);
+    });
+    return stop;
+  }, [isAuthenticated]);
+
   let content: ReactNode;
 
   if (loadError) {
@@ -113,6 +140,8 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/mods" element={<Mods />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/support" element={<Support />} />
           <Route
             path="/settings"
             element={

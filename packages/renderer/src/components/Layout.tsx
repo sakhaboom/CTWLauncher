@@ -9,6 +9,8 @@ import DownloadBar from "./DownloadBar";
 import LaunchButton from "./LaunchButton";
 import SettingsToggleButton from "./SettingsToggleButton";
 import NavModsButton from "./NavModsButton";
+import NavProfileButton from "./NavProfileButton";
+import NavSupportButton from "./NavSupportButton";
 import InstallOverlay from "./InstallOverlay";
 
 export default function Layout({
@@ -73,6 +75,8 @@ export default function Layout({
           inputRef={inputRef}
         />
         <div className="launcher-toolbar">
+          <NavProfileButton />
+          <NavSupportButton />
           <NavModsButton />
           <SettingsToggleButton />
           <Tooltip.Root>

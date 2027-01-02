@@ -134,4 +134,5 @@ export interface LauncherAPI {  /** Состояние входа в аккау�
   onUpdate: (callback: (info: UpdateInfo) => void) => () => void;
   openGameDir: () => Promise<void>;
   openGameLogs: () => Promise<void>;
+  openExternal: (url: string) => Promise<void>;
 }

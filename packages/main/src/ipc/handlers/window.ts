@@ -1,4 +1,4 @@
-import { BrowserWindow, ipcMain } from "electron";
+import { BrowserWindow, ipcMain, shell } from "electron";
 import { CHANNELS } from "@ctw/shared";
 
 function senderWindow(event: Electron.IpcMainInvokeEvent): BrowserWindow | null {
@@ -26,5 +26,15 @@ export function registerWindowHandlers(): void {
 
   ipcMain.handle(CHANNELS.windowClose, (event) => {
     senderWindow(event)?.close();
+  });
+
+  ipcMain.handle(CHANNELS.openExternal, async (_event, url: string) => {
+    try {
+      const parsed = new URL(String(url));
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return;
+      await shell.openExternal(parsed.toString());
+    } catch {
+      // Ignore invalid links.
+    }
   });
 }

@@ -31,6 +31,7 @@ export const CHANNELS = {
   launchMinecraft: "launch-minecraft",
   updateStatus: "update-status",
   setAuthStatus: "set-auth-status",
+  openExternal: "open-external",
 } as const;
 
 export type IpcChannel = (typeof CHANNELS)[keyof typeof CHANNELS];

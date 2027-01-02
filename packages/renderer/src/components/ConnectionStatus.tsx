@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowsClockwise } from "@phosphor-icons/react";
 import type { LauncherInfo } from "@ctw/shared";
 
-const SITE = "https://ctwserver.webhm.pro";
+const SITE = "https://ctwmc.shop";
 
 type State = "idle" | "checking" | "ok" | "warn" | "fail";
 

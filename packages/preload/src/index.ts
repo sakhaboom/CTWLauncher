@@ -98,6 +98,7 @@ const launcherAPI: LauncherAPI = {
   },
   openGameDir: () => ipcRenderer.invoke(CHANNELS.openGameDir),
   openGameLogs: () => ipcRenderer.invoke(CHANNELS.openGameLogs),
+  openExternal: (url: string) => ipcRenderer.invoke(CHANNELS.openExternal, url),
 };
 
 contextBridge.exposeInMainWorld("launcherAPI", launcherAPI);
